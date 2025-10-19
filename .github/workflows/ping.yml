@@ -1,0 +1,15 @@
+name: Ping Render Server
+
+on:
+  schedule:
+    # Runs every 10 minutes
+    - cron: '*/6 * * * *'
+  workflow_dispatch:
+    # Allows you to run it manually from the "Actions" tab
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the server
+        run: curl -s https://calculator-perplexity-test.onrender.com/
